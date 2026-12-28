@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Dingin günlük takip</title>
+<meta name="claude:search" content="Mindfulness ve ruh sağlığı için Türkçe alışkanlık takip uygulaması. Günlük pratikler işaretlenir, seriler tutulur, saatli hatırlatıcılar kurulur, ruh hâli ve not kaydedilir, nefes egzersizi yapılır. Günün ilerlemesiyle yükselen bir güneş manzarası, sade ve sakin bir görünüm. Habit tracker, streak tracker, mood journal, breathing timer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dingin"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fbe9dc" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#10262e" media="(prefers-color-scheme:dark)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c21);--ink:light-dark(#12303a,#e4efed);--soft:light-dark(#52696f,#9db4b5);--line:light-dark(#dde5e5,#23393f);--field:light-dark(#f1f6f5,#13282e);--teal:light-dark(#17505a,#83c9c1);--onteal:light-dark(#fff,#0c1c21);--sun:light-dark(#e8643c,#f28b62);--sunink:light-dark(#b8431f,#f7a17e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:24px;line-height:1.15;font-weight:600}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}.soft{color:var(--soft)}.sm{font-size:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;background:var(--teal);color:var(--onteal);font-weight:600}
+.btn.g{background:var(--field);color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sp{justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.sky{position:relative;overflow:hidden;background:linear-gradient(light-dark(#fbe9dc,#10262e),light-dark(#f8c9ab,#35505a));padding:22px 0 150px}
+.sky .w{position:relative;z-index:2}.sky h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;font-weight:600;letter-spacing:-.02em;margin:34px 0 10px;max-width:12em}
+.brand{font-weight:700;font-size:19px}
+#sun{position:absolute;z-index:0;right:14%;bottom:-20px;width:150px;height:150px;border-radius:50%;background:var(--sun);transform:translateY(calc(var(--r,0)*-1.35px));transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}
+@media(max-width:760px){.sky{padding-bottom:212px}#sun{width:96px;height:96px;transform:translateY(calc(var(--r,0)*-1.15px))}}
+.hills{position:absolute;z-index:1;inset:auto 0 -1px;width:100%;height:130px;display:block}
+.water{background:light-dark(#17505a,#0f343c);color:#fff;padding:14px 0 22px}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:620px}
+#week button{color:#fff;padding:6px 0;border-radius:14px;font-size:14px;display:grid;justify-items:center;gap:6px}
+#week button[aria-pressed=true]{background:#ffffff24}
+#week i{font-style:normal;font-weight:600;font-size:15px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,light-dark(#17505a,#0f343c) 84%,#0000 86%),conic-gradient(#ff9a73 calc(var(--p)*1%),#ffffff38 0)}
+</style>
+<header>
+<div class="sky"><div class="w">
+<div class="row sp"><span class="brand">Dingin</span><span id="date" class="sm"></span></div>
+<h1 id="head">Yükleniyor</h1><p id="sub"></p></div>
+<div id="sun" aria-hidden="true"></div>
+<svg class="hills" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
+<path fill="light-dark(#a9b9b4,#2c4b54)" style="fill:light-dark(#b9beb4,#2c4b54)" d="M0 78C140 30 250 34 380 70S640 96 780 58s260-34 420 14V130H0Z"/>
+<path style="fill:light-dark(#6d9793,#1d3f48)" d="M0 100C180 60 330 104 520 96S860 60 1000 78s150 26 200 18V130H0Z"/>
+<path style="fill:light-dark(#17505a,#0f343c)" d="M0 122C300 112 700 126 1200 114V130H0Z"/></svg></div>
+<div class="water"><div class="w row sp"><div id="week" style="flex:1 1 300px" role="group" aria-label="Gün seç"></div><button id="back" class="btn" style="background:#fff;color:#17505a" hidden>Bugüne dön</button></div></div>
+</header>
+
+<style>
+main{display:grid;gap:44px 56px;padding-block:36px 48px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+#list{list-style:none;margin:14px 0 0;padding:0}
+#list li{display:grid;grid-template-columns:48px minmax(0,1fr) auto 44px;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+#list li.off{opacity:.65}#list b{font-weight:600;font-size:17px;overflow-wrap:anywhere;display:block;line-height:1.3}
+.ck{width:46px;height:46px;border-radius:50%;border:2px solid var(--teal);display:grid;place-items:center;color:#0000;transition:background .25s}
+.ck[aria-pressed=true]{background:var(--teal);color:var(--onteal)}.off .ck{border-style:dashed}
+.st{text-align:right;line-height:1.15}.st strong{font-size:26px;font-weight:600;color:var(--sunink)}.st span{display:block;font-size:13px;color:var(--soft)}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--soft)}.ic:hover{background:var(--field)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 16px;border-radius:22px;background:var(--field);border:1.5px solid var(--line)}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
+#empty{background:var(--field);border-radius:20px;padding:24px;margin-top:16px;display:grid;gap:18px;justify-items:start}
+aside{display:grid;gap:40px;align-content:start}
+#moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0}
+#moods button{display:grid;justify-items:center;gap:6px;padding:8px 0;border-radius:14px;font-size:13px;color:var(--soft)}
+#moods svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#moods button[aria-pressed=true]{color:var(--ink);background:var(--field);font-weight:600}#moods button[aria-pressed=true] svg{fill:var(--sun);stroke:#12303a}
+textarea,input[type=text],input[type=time],input[type=number],select{width:100%;min-height:48px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}textarea{resize:vertical;display:block}
+.br{background:var(--field);border-radius:20px;padding:22px;display:grid;gap:14px;justify-items:start}
+#care{border-radius:14px;background:light-dark(#fdeee6,#33251f);padding:14px 16px;margin-top:14px}
+</style>
+<main class="w" id="main">
+<section><div class="row sp"><h2 id="lt">Bugünün pratikleri</h2><button class="btn" id="add">Yeni pratik</button></div>
+<ul id="list"></ul>
+<div id="empty" hidden><div><h3 style="font-size:20px;font-weight:600">Birkaç pratikle başla</h3><p class="soft">Az sayıda seçmek seriyi sürdürmeyi kolaylaştırır. Saatleri ve günleri sonra değiştirebilirsin.</p></div>
+<div class="chips" id="starts"></div><button class="btn" id="go">Seçtiklerimle başla</button></div>
+</section>
+<aside>
+<section><h2>Nasıl hissediyorsun?</h2><div id="moods" role="group" aria-label="Ruh hâli"></div>
+<label class="sm soft" for="note">Kısa not</label><textarea id="note" rows="3" maxlength="2000" placeholder="Bugün aklında ne var?"></textarea>
+<p id="care" class="sm" hidden>Son günler zor geçmiş görünüyor. Güvendiğin biriyle ya da bir uzmanla konuşmak iyi gelebilir. Kendini güvende hissetmiyorsan 112’yi ara.</p></section>
+<section class="br"><h2>Nefes molası</h2><select id="pat" aria-label="Nefes düzeni"></select>
+<div class="chips" id="mins" role="group" aria-label="Süre"></div><button class="btn" id="breathe">Başlat</button></section>
+</aside></main>
+
+<style>
+.hist{background:var(--field);padding-block:44px}.hg{display:grid;gap:40px 56px;margin-top:22px}@media(min-width:900px){.hg{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin-top:20px}.nums strong{display:block;font-size:38px;line-height:1.1;font-weight:600}
+.hist h3{font-size:17px;font-weight:600;margin-bottom:12px}
+#heat{display:grid;grid-template-columns:28px repeat(12,minmax(0,1fr));gap:4px;max-width:460px;font-size:13px;color:var(--soft);align-items:center}
+#heat button{aspect-ratio:1;padding:0;border-radius:6px;background:color-mix(in srgb,var(--teal) calc(var(--p)*1%),var(--line))}#heat button.sel{outline:2px solid var(--sun);outline-offset:1px}
+#mc{width:100%;height:230px;display:block}#mc text{font-size:13px;fill:var(--soft)}
+#rem{list-style:none;padding:0;margin:16px 0 20px}#rem li{display:flex;gap:18px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}#rem strong{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px}.sw input{width:22px;height:22px;accent-color:var(--teal)}
+footer{border-top:1px solid var(--line);padding-block:22px}
+</style>
+<section class="hist"><div class="w"><h2>İlerlemen</h2><div class="nums" id="nums"></div>
+<div class="hg"><div><h3>Son 12 hafta</h3><div id="heat"></div><p class="sm soft" style="margin-top:10px">Renk doldukça o gün tamamladığın pratik artar. Bir kareye dokunup o günü açabilirsin.</p></div>
+<div><h3>Son 30 günün ruh hâli</h3><svg id="mc" role="img" aria-label="Son 30 günün ruh hâli grafiği"></svg></div></div></div></section>
+<section class="w" style="padding-block:44px"><h2>Hatırlatıcılar</h2><ul id="rem"></ul>
+<div class="row"><button class="btn" id="ics" hidden>Takvimime ekle</button><label class="sw" for="snd"><input type="checkbox" id="snd" checked> Sesli uyarı</label></div>
+<p class="soft sm" style="margin-top:12px;max-width:66ch">Bu sayfa açıkken uyarı ekranda çıkar. <span id="calt" hidden>Sayfa kapalıyken de haber almak için hatırlatıcıları takvimine ekle; bildirimi telefonunun takvimi gönderir. Saatleri değiştirirsen dosyayı yeniden ekle.</span></p></section>
+<footer><div class="w sm soft"><p id="where"></p><p class="row" id="bk" style="margin-block:12px" hidden><button class="btn g" id="exp">Yedek al</button><button class="btn g" id="imp">Yedekten yükle</button><input type="file" id="impf" accept=".json,application/json" aria-label="Yedek dosyası" hidden></p><p>Dingin bir öz bakım aracıdır, tanı veya tedavinin yerini tutmaz. Acil durumda 112’yi ara.</p></div></footer>
+
+<style>
+dialog{border:0;border-radius:22px;padding:24px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0c1c21a6}
+form{display:grid;gap:18px}form label,.lb{display:block;font-weight:600;font-size:15px;margin-bottom:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#days button{padding:0;border-radius:12px;font-size:14px}
+#bd{text-align:center;background:#17505a;color:#fff}#bd .c{height:290px;display:grid;place-items:center;position:relative}
+#orb{position:absolute;width:250px;height:250px;border-radius:50%;background:#ff9a73;transform:scale(.45);transition:transform 1s ease-in-out}
+#ph{position:relative;color:#12303a;font-weight:600;font-size:18px;line-height:1.2}#ph b{display:block;font-size:34px}
+#toast,#alarm{position:fixed;z-index:9;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);border-radius:18px;background:light-dark(#12303a,#e4efed);color:light-dark(#fff,#12303a);padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#toast{bottom:18px}#alarm{top:14px;padding:16px 20px}#toast button,#alarm button{min-height:44px;font-weight:600;text-decoration:underline;padding:0 6px}
+</style>
+<dialog id="hd" aria-labelledby="ht"><form id="hf"><h2 id="ht">Yeni pratik</h2>
+<div class="chips" id="sug"></div>
+<div><label for="hn">Ad</label><input type="text" id="hn" maxlength="60" required autocomplete="off"></div>
+<div class="two"><div><label for="hm">Süre (dakika)</label><input type="number" id="hm" min="1" max="600" inputmode="numeric" placeholder="İsteğe bağlı"></div><div><label for="hh">Hatırlatma saati</label><input type="time" id="hh"></div></div>
+<div><span class="lb">Günler</span><div id="days" role="group" aria-label="Günler"></div></div>
+<p id="he" role="alert" style="color:var(--sunink)" hidden></p>
+<div class="row sp"><button type="button" class="btn g" id="hx">Sil</button><span class="row"><button type="button" class="btn g" id="hc">Vazgeç</button><button class="btn">Kaydet</button></span></div></form></dialog>
+<dialog id="bd" aria-label="Nefes egzersizi"><p id="bl"></p><div class="c"><div id="orb"></div><div id="ph" aria-live="polite"></div></div>
+<p class="sm" style="margin-bottom:16px">Başın dönerse dur ve normal nefesine dön.</p><button class="btn" id="bx" style="background:#fff;color:#17505a">Bitir</button></dialog>
+<div id="alarm" role="alertdialog" aria-label="Hatırlatıcı" hidden></div><div id="toast" role="status" hidden></div>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const p2=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const dt=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)},plus=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date()),wd=k=>(dt(k).getDay()+6)%7,fmt=(k,o)=>dt(k).toLocaleDateString('tr-TR',o);
+const DN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],ALL=[0,1,2,3,4,5,6],MD=['Çok zor','Zor','Orta','İyi','Çok iyi'];
+const PRE=[['Nefes egzersizi',5,'08:30','breath'],['Meditasyon',10,'21:30'],['Şükran notu',3,'22:00'],['Kısa yürüyüş',20,'18:00'],['Esneme',10,'07:45'],['Uykudan önce ekransız vakit',30,'23:00']];
+const PAT=[['Sakin nefes: 4 al, 6 ver',[4,0,6,0]],['Kutu nefesi: 4, 4, 4, 4',[4,4,4,4]],['4-7-8 nefesi',[4,7,8,0]]],PH=['Nefes al','Tut','Nefes ver','Bekle'];
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('dingin-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('dingin-'+k,JSON.stringify(v))}catch{}}};
+const svg=p=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+let H=[],D={},ready=false,fail='',mode='',cH,cD,known=new Set(),sel=null,starts=new Set([0,1,2]),mins=ls.get('mins',3),ed=null,edDays=[...ALL],edKind='',lastDay=today();
+const cur=()=>sel||today(),day=k=>D[k]||{},done=(h,k)=>!!day(k).done?.[h.id],sched=(h,k)=>h.days.includes(wd(k));
+
+/* veri */
+const chain={};
+const put=(id,fn)=>chain[id]=(chain[id]||Promise.resolve()).then(async()=>{if(mode!=='db')return;try{await fn()}catch(e){if(e?.code==='invalid_argument')return toLocal();if(e?.code==='unavailable'){await new Promise(r=>setTimeout(r,900+Math.random()*600));try{return await fn()}catch{}}
+  toast('Kaydedilemedi. Bağlantını kontrol edip yeniden dene.')}});
+const saveLocal=()=>ls.set('data',{H,D});
+function patch(k,p){const o=structuredClone(day(k));for(const f in p)o[f]=f==='done'?{...o.done,...p.done}:p[f];o.date=k;D[k]=o;
+  if(mode==='db')put(k,async()=>{if(known.has(k))await cD.doc(k).update(p);else{await cD.doc(k).set(o);known.add(k)}});else saveLocal();render()}
+function saveHabit(h){const i=H.findIndex(x=>x.id===h.id);if(i<0)H.push(h);else H[i]=h;sortH();
+  if(mode==='db'){const{id,...b}=h;put('h'+id,()=>cH.doc(id).set(b))}else saveLocal();render()}
+function delHabit(h){H=H.filter(x=>x.id!==h.id);if(mode==='db')put('h'+h.id,()=>cH.doc(h.id).delete());else saveLocal();render();toast(h.name+' silindi.','Geri al',()=>saveHabit(h))}
+const sortH=()=>H.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||a.name.localeCompare(b.name,'tr'));
+const nid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const clean=(id,b)=>({id,name:String(b.name||'Pratik'),min:+b.min||0,time:/^\d\d:\d\d$/.test(b.time)?b.time:'',days:Array.isArray(b.days)&&b.days.length?b.days:[...ALL],kind:b.kind==='breath'?'breath':'',created:/^\d{4}-\d\d-\d\d$/.test(b.created)?b.created:today()});
+function goLocal(){mode='local';const s=ls.get('data',{H:[],D:{}});H=s.H.map(h=>clean(h.id,h));D=s.D;ready=true;sortH();$('where').textContent='Kayıtların yalnızca bu cihazda saklanıyor.';render()}
+/* hesabına yazamayan ziyaretçi: kayıtlar bu tarayıcıda tutulur */
+function toLocal(){if(mode==='local')return;un.forEach(f=>f());ls.set('local',1);saveLocal();goLocal()}
+let un=[];
+async function connect(){
+  const slow=setTimeout(()=>{fail='Kayıtlarına henüz ulaşılamıyor. Bağlantını kontrol et.';render()},10000);
+  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):null;
+  const[db,user]=await Promise.all([use('db'),use('user')]),id=await user?.id();
+  if(!db||!id||ls.get('local',0)||await user.can('data.write')===false){clearTimeout(slow);fail='';return goLocal()}
+  mode='db';const root='data/users/'+id+'/lists/';cH=db.collection(root+'habits');cD=db.collection(root+'days');
+  let a=0,b=0;const ok=()=>{if(a&&b){clearTimeout(slow);fail='';ready=true}render()};
+  const bad=()=>{clearTimeout(slow);ready=false;fail='Kayıtlarına şu an ulaşılamıyor. Sayfayı yeniden açmayı dene.';render()};
+  $('where').textContent='Kayıtların hesabına özel saklanır; sayfayı paylaşsan da başkası göremez.';
+  un.push(cH.onSnapshot(s=>{H=s.docs.map(x=>clean(x.id,x.data()));sortH();if(!s.metadata.fromCache)a=1;ok()},bad));
+  un.push(cD.orderBy('date','desc').limit(1000).onSnapshot(s=>{D={};for(const x of s.docs){D[x.id]=x.data();if(!x.metadata.hasPendingWrites)known.add(x.id)}if(!s.metadata.fromCache)b=1;ok()},bad));
+}
+
+/* seriler */
+function streak(h){const t=today();let k=t,n=0;for(let i=0;i<1000;i++,k=plus(k,-1)){if(!sched(h,k))continue;if(done(h,k))n++;else if(k!==t)break}
+  let best=n,r=0;const first=Object.keys(D).filter(x=>done(h,x)).sort()[0];if(first)for(let x=first;x<=t;x=plus(x,1)){if(!sched(h,x))continue;if(done(h,x))best=Math.max(best,++r);else if(x!==t)r=0}return{n,best}}
+const any=k=>Object.values(day(k).done||{}).some(Boolean);
+function overall(){let k=today(),n=0;if(!any(k))k=plus(k,-1);while(any(k)){n++;k=plus(k,-1)}return n}
+function ratio(k){const l=H.filter(h=>done(h,k)||sched(h,k)&&h.created<=k);const d=l.filter(h=>done(h,k)).length;return{d,t:l.length,p:l.length?Math.round(d/l.length*100):0}}
+
+/* çizim */
+const dayTxt=d=>d.length===7?'Her gün':d.join()==='0,1,2,3,4'?'Hafta içi':d.join()==='5,6'?'Hafta sonu':d.map(x=>DN[x]).join(', ');
+const face=m=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M14 16v1M26 16v1M12.5 ${26-(m-3)*1.5}Q20 ${26+(m-3)*4} 27.5 ${26-(m-3)*1.5}"/></svg>`;
+function render(){
+  const act=document.activeElement?.id,t=today(),k=cur(),r=ratio(k),isT=k===t;
+  $('date').textContent=fmt(k,{day:'numeric',month:'long',weekday:'long'});
+  $('head').textContent=!ready?(fail?'Bağlantı bekleniyor':'Yükleniyor'):!H.length?'Güne küçük bir adımla başla':r.t&&r.d===r.t?(isT?'Bugünlük hepsi tamam':'Hepsi tamamlandı'):r.t?`${r.d} / ${r.t} pratik tamamlandı`:isT?'Bugün dinlenme günü':'Bu gün planlı pratik yok';
+  const o=ready?overall():0;$('sub').textContent=fail||(o>1?`${o} gündür kendine zaman ayırıyorsun.`:ready&&H.length?'Bir pratik bile seriyi başlatır.':'');
+  $('sun').style.setProperty('--r',ready?r.p:0);
+  const end=k<plus(t,-6)?plus(k,3):t;
+  $('week').innerHTML=ALL.map(i=>{const x=plus(end,i-6),q=ratio(x);return`<button id="w${i}" data-day="${x}" aria-pressed="${x===k}" aria-label="${fmt(x,{day:'numeric',month:'long'})}, yüzde ${q.p}">${DN[wd(x)]}<i style="--p:${q.p}">${dt(x).getDate()}</i></button>`}).join('');
+  $('back').hidden=isT;$('lt').textContent=isT?'Bugünün pratikleri':fmt(k,{day:'numeric',month:'long'})+' pratikleri';
+  $('main').inert=!ready;$('empty').hidden=!ready||H.length>0;
+  $('list').innerHTML=[...H].sort((a,b)=>sched(b,k)-sched(a,k)).map(h=>{const s=streak(h),on=done(h,k),sc=sched(h,k);
+    return`<li class="${sc||on?'':'off'}"><button class="ck" id="c-${esc(h.id)}" data-ck="${esc(h.id)}" aria-pressed="${on}" aria-label="${esc(h.name)} tamamlandı">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}</button><div><b>${esc(h.name)}</b><span class="soft sm">${[h.min?h.min+' dk':'',h.time,sc?dayTxt(h.days):'Bu gün planlı değil'].filter(Boolean).join(' · ')}</span></div><div class="st"><strong>${s.n}</strong> gün<span>En iyi ${s.best}</span></div><button class="ic" id="e-${esc(h.id)}" data-ed="${esc(h.id)}" aria-label="${esc(h.name)} düzenle">${svg('<path d="M4 20l1-4.5L16.5 4 20 7.5 8.500 19z"/>')}</button></li>`}).join('');
+  $('starts').innerHTML=PRE.map((p,i)=>`<button class="chip" id="s${i}" data-s="${i}" aria-pressed="${starts.has(i)}">${p[0]}</button>`).join('');$('go').disabled=!starts.size;
+  $('moods').innerHTML=MD.map((m,i)=>`<button id="m${i+1}" data-m="${i+1}" aria-pressed="${day(k).mood===i+1}">${face(i+1)}${m}</button>`).join('');
+  if(act!=='note'&&!nt)$('note').value=day(k).note||'';
+  const ms=Object.keys(D).filter(x=>D[x].mood&&x<=t&&x>=plus(t,-6)).sort().slice(-3);$('care').hidden=!(ms.length===3&&ms.every(x=>D[x].mood<=2));
+  $('mins').innerHTML=[1,3,5,10].map(m=>`<button class="chip" id="mn${m}" data-mn="${m}" aria-pressed="${m===mins}">${m} dk</button>`).join('');
+  const l30=ALL.concat(Array.from({length:23},(_,i)=>i+7)).map(i=>plus(t,-i)),mo=l30.filter(x=>day(x).mood),av=mo.reduce((a,x)=>a+D[x].mood,0)/mo.length;
+  const best=Math.max(0,...H.map(h=>streak(h).best));
+  $('nums').innerHTML=[[o,'günlük genel seri'],[best,'günlük en iyi pratik serisi'],[l30.filter(any).length,'aktif gün, son 30 günde'],[l30.reduce((a,x)=>a+(+day(x).breath||0),0),'dakika nefes, son 30 günde'],[mo.length?av.toLocaleString('tr-TR',{maximumFractionDigits:1})+' / 5':'–','ortalama ruh hâli']].map(x=>`<div><strong>${x[0]}</strong><span class="soft sm">${x[1]}</span></div>`).join('');
+  const mon=plus(t,-wd(t)-77);
+  $('heat').innerHTML=ALL.map(d=>`<span>${d%2?'':DN[d]}</span>`+Array.from({length:12},(_,w)=>{const x=plus(mon,w*7+d);if(x>t)return'<span></span>';const q=ratio(x);return`<button id="x${x}" data-day="${x}" class="${x===k?'sel':''}" style="--p:${q.p}" aria-label="${fmt(x,{day:'numeric',month:'long'})}, yüzde ${q.p}"></button>`}).join('')).join('');
+  const re=H.filter(h=>h.time);$('rem').innerHTML=re.map(h=>`<li><strong>${h.time}</strong><span><b style="font-weight:600">${esc(h.name)}</b><br><span class="soft sm">${dayTxt(h.days)}</span></span></li>`).join('')||'<li class="soft">Henüz hatırlatıcı yok. Bir pratiğe saat eklediğinde burada görünür.</li>';$('ics').disabled=!re.length;
+  chart();if(act&&$(act)&&document.activeElement?.id!==act)$(act).focus({preventScroll:true});
+}
+function chart(){const s=$('mc'),W=s.clientWidth,t=today();if(!W)return;const L=60,X=i=>L+8+(W-L-20)*i/29,Y=m=>200-(m-1)*45;
+  const pts=Array.from({length:30},(_,i)=>[i,day(plus(t,i-29)).mood]).filter(p=>p[1]>=1&&p[1]<=5);
+  s.innerHTML=MD.map((m,i)=>`<text x="0" y="${Y(i+1)+4}">${m}</text><path d="M${L} ${Y(i+1)}H${W}" stroke="var(--line)"/>`).join('')+(pts.length?`<path d="M${pts.map(p=>X(p[0])+' '+Y(p[1])).join('L')}" fill="none" stroke="var(--teal)" stroke-width="2.500" stroke-linejoin="round"/>`+pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.500" fill="var(--sun)"><title>${fmt(plus(t,p[0]-29),{day:'numeric',month:'long'})}: ${MD[p[1]-1]}</title></circle>`).join(''):`<text x="${L+(W-L)/2}" y="${Y(3)-10}" text-anchor="middle">İlk kaydından sonra grafik burada oluşur</text>`)+`<text x="${L}" y="226">${fmt(plus(t,-29),{day:'numeric',month:'short'})}</text><text x="${W}" y="226" text-anchor="end">Bugün</text>`}
+const ro=new ResizeObserver(chart);ro.observe($('mc'));
+
+let tt;function toast(m,a,fn){const e=$('toast');clearTimeout(tt);e.textContent=m;if(a){const b=document.createElement('button');b.textContent=a;b.onclick=()=>{e.hidden=true;fn()};e.append(b)}e.hidden=false;tt=setTimeout(()=>e.hidden=true,a?8000:4000)}
+function check(id,k,v){const h=H.find(x=>x.id===id);if(!h)return;patch(k,{done:{[id]:v}});if(v){const n=streak(h).n;if([3,7,14,21,30,50,66,100,200,365].includes(n)&&k===today())toast(`${h.name}: ${n} günlük seri.`)}}
+
+/* not */
+let nt=null;const flush=()=>{if(!nt)return;clearTimeout(nt.t);const n=nt;nt=null;patch(n.k,{note:n.v})};
+$('note').oninput=e=>{if(nt)clearTimeout(nt.t);nt={k:cur(),v:e.target.value,t:setTimeout(flush,700)}};$('note').onblur=flush;addEventListener('pagehide',flush);
+const pick=k=>{flush();sel=k===today()?null:k;$('note').blur();render()};
+
+/* pratik formu */
+const paintDays=()=>$('days').innerHTML=DN.map((d,i)=>`<button type="button" class="chip" id="d${i}" data-d="${i}" aria-pressed="${edDays.includes(i)}">${d}</button>`).join('');
+function form(h,dr){ed=h?.id||null;const v=dr||h||{name:'',min:'',time:'',days:ALL,kind:''};$('ht').textContent=h?'Pratiği düzenle':'Yeni pratik';$('hn').value=v.name;$('hm').value=v.min||'';$('hh').value=v.time;edDays=[...v.days];edKind=v.kind;
+  $('hx').hidden=!h;$('he').hidden=true;$('sug').hidden=!!h;$('sug').innerHTML=PRE.map((p,i)=>H.some(x=>x.name===p[0])?'':`<button type="button" class="chip" data-p="${i}">${p[0]}</button>`).join('');paintDays();$('hd').showModal();if(h)$('hn').blur()}
+$('hf').onsubmit=e=>{e.preventDefault();const n=$('hn').value.trim(),er=!n?'Pratiğe bir ad ver.':!edDays.length?'En az bir gün seç.':'';$('he').textContent=er;$('he').hidden=!er;if(er)return;
+  const o=H.find(x=>x.id===ed);saveHabit({id:ed||nid(),name:n,min:+$('hm').value||0,time:$('hh').value,days:[...edDays].sort(),kind:edKind,created:o?.created||today()});$('hd').close()};
+$('hc').onclick=()=>$('hd').close();$('hx').onclick=()=>{const h=H.find(x=>x.id===ed);$('hd').close();if(h)delHabit(h)};
+$('add').onclick=()=>form();$('back').onclick=()=>pick(today());
+$('go').onclick=()=>{for(const i of starts){const p=PRE[i];saveHabit({id:nid(),name:p[0],min:p[1],time:p[2],days:[...ALL],kind:p[3]||'',created:today()})}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+  if(s.day&&ready)pick(s.day);else if(s.ck)check(s.ck,cur(),b.getAttribute('aria-pressed')!=='true');else if(s.ed)form(H.find(h=>h.id===s.ed));
+  else if(s.s){const i=+s.s;starts.has(i)?starts.delete(i):starts.add(i);render()}
+  else if(s.m)patch(cur(),{mood:day(cur()).mood===+s.m?null:+s.m});
+  else if(s.mn){mins=+s.mn;ls.set('mins',mins);render()}
+  else if(s.d){const i=+s.d;edDays=edDays.includes(i)?edDays.filter(x=>x!==i):[...edDays,i];paintDays();$('d'+i).focus()}
+  else if(s.p){const p=PRE[s.p];$('hn').value=p[0];$('hm').value=p[1];$('hh').value=p[2];edKind=p[3]||''}
+});
+
+/* nefes */
+$('pat').innerHTML=PAT.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');$('pat').value=ls.get('pat',0);$('pat').onchange=e=>ls.set('pat',+e.target.value);
+let bt=null;
+function breathe(){const pt=PAT[+$('pat').value||0],cyc=pt[1].reduce((a,b)=>a+b),total=Math.max(1,Math.round(mins*60/cyc))*cyc,t0=Date.now()+3000,m=mins;let last='';
+  $('bx').textContent='Bitir';$('orb').style.transition='none';$('orb').style.transform='scale(.45)';$('bd').showModal();ac();
+  const stop=full=>{clearInterval(bt);bt=null;const el=Math.max(0,Math.min(total,(Date.now()-t0)/1000)),mn=full?m:Math.floor(el/60);
+    if(mn>0){const k=today(),h=H.find(x=>x.kind==='breath'&&sched(x,k)&&!done(x,k)),p={breath:(+day(k).breath||0)+mn};if(h&&full)p.done={[h.id]:true};if(ready)patch(k,p);toast(mn+' dakika nefes kaydedildi.')}};
+  $('bd').onclose=()=>{if(bt)stop(false)};
+  bt=setInterval(()=>{const s=(Date.now()-t0)/1000;if(s<0){$('bl').textContent='Rahat bir pozisyon al';$('ph').innerHTML='Hazırlan<b>'+Math.ceil(-s)+'</b>';return}
+    if(s>=total){$('ph').textContent='Tamamlandı';$('bl').textContent='Bir an dur ve nasıl hissettiğini fark et';$('bx').textContent='Kapat';chime();stop(true);return}
+    const left=Math.ceil(total-s);$('bl').textContent='Kalan '+Math.floor(left/60)+':'+p2(left%60);
+    let r=s%cyc,i=0;while(r>=pt[1][i])r-=pt[1][i++];const tag=Math.floor(s/cyc)+'-'+i;
+    if(tag!==last){last=tag;$('orb').style.transition=`transform ${pt[1][i]}s ease-in-out`;if(i===0)$('orb').style.transform='scale(1)';if(i===2)$('orb').style.transform='scale(.45)';$('ph').innerHTML=PH[i]+'<b aria-hidden="true"></b>'}
+    $('ph').lastChild.textContent=Math.ceil(pt[1][i]-r)},100)}
+$('breathe').onclick=breathe;$('bx').onclick=()=>$('bd').close();
+
+/* hatırlatıcı */
+let au;const ac=()=>{try{au??=new AudioContext();if(au.state==='suspended')au.resume()}catch{}};addEventListener('pointerdown',ac);
+function chime(){if(!$('snd').checked||!au||au.state!=='running')return;[523,784].forEach((f,i)=>{const o=au.createOscillator(),g=au.createGain(),t=au.currentTime+i*.35;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.14,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(g).connect(au.destination);o.start(t);o.stop(t+1.9)})}
+$('snd').checked=ls.get('snd',true);$('snd').onchange=e=>{ls.set('snd',e.target.checked);chime()};
+let fired=ls.get('fired',{}),snooze={},queue=[];
+function alarm(){const e=$('alarm');queue=queue.filter(id=>H.some(h=>h.id===id&&!done(h,today())));const h=H.find(x=>x.id===queue[0]);e.hidden=!h;if(!h)return;
+  e.innerHTML=`<span><b>${esc(h.name)}</b> zamanı</span><span><button data-a="ok">Tamamladım</button><button data-a="z">10 dk ertele</button><button data-a="x">Kapat</button></span>`;
+  e.onclick=v=>{const a=v.target.dataset.a;if(!a)return;queue.shift();if(a==='ok')check(h.id,today(),true);if(a==='z')snooze[h.id]=Date.now()+6e5;alarm()}}
+function tick(){const t=today(),n=new Date(),now=n.getHours()*60+n.getMinutes();if(t!==lastDay){lastDay=t;fired={};render()}if(!ready)return;let add=false;
+  for(const h of H){if(!h.time||!sched(h,t)||done(h,t)||queue.includes(h.id))continue;const[a,b]=h.time.split(':').map(Number),late=now-a*60-b,f=t+h.id+h.time;
+    if(late>=0&&late<=10&&!fired[f]){fired[f]=1;ls.set('fired',fired);queue.push(h.id);add=true}
+    else if(snooze[h.id]&&Date.now()>=snooze[h.id]){delete snooze[h.id];queue.push(h.id);add=true}}
+  if(add){alarm();chime()}else if(queue.length&&H.some(h=>h.id===queue[0]&&done(h,t)))alarm()}
+setInterval(tick,5000);document.addEventListener('visibilitychange',tick);
+
+/* takvim dosyası */
+function ics(){const BY=['MO','TU','WE','TH','FR','SA','SU'],x=s=>s.replace(/[\\;,]/g,'\\$&').replace(/[\r\n]+/g,' '),z=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const fold=l=>{let o='',n=0;for(const c of l){const b=new TextEncoder().encode(c).length;if(n+b>73){o+='\r\n ';n=1}o+=c;n+=b}return o};
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dingin//TR','CALSCALE:GREGORIAN',...H.filter(h=>h.time).flatMap(h=>{let k=today();while(!sched(h,k))k=plus(k,1);
+    return['BEGIN:VEVENT','UID:'+h.id+'@dingin','DTSTAMP:'+z,'DTSTART:'+k.replace(/-/g,'')+'T'+h.time.replace(':','')+'00','DURATION:PT'+(h.min||5)+'M','RRULE:FREQ=WEEKLY;BYDAY='+h.days.map(d=>BY[d]).join(','),'SUMMARY:'+x(h.name),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+x(h.name),'TRIGGER:PT0M','END:VALARM','END:VEVENT']}),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'}
+let save=null;
+async function give(name,data,type,msg){try{await save(name,data,type);if(msg)toast(msg)}catch(e){if(e?.code!=='declined'&&e?.name!=='AbortError')toast('Dosya kaydedilemedi. Sayfayı tarayıcıda açıp yeniden dene.')}}
+const canSave=fn=>{save=fn;$('ics').hidden=$('calt').hidden=$('bk').hidden=false};
+$('ics').onclick=()=>give('dingin-hatirlaticilar.ics',ics(),'text/calendar','Dosyayı açıp takvimine ekle.');
+$('exp').onclick=()=>{if(ready)give('dingin-yedek.json',JSON.stringify({dingin:1,H,D}),'application/json')};
+$('imp').onclick=()=>$('impf').click();
+$('impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!ready)return;try{const b=JSON.parse(await f.text());if(!b.dingin||!Array.isArray(b.H)||!b.D)throw 0;
+  for(const h of b.H){if(!/^[\w-]{1,60}$/.test(h.id))continue;const c=clean(h.id,h),i=H.findIndex(x=>x.id===c.id);c.days=c.days.filter(d=>ALL.includes(d));if(!c.days.length)c.days=[...ALL];if(i<0)H.push(c);else H[i]=c;if(mode==='db'){const{id,...o}=c;put('h'+id,()=>cH.doc(id).set(o))}}
+  for(const k in b.D){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const x=b.D[k]||{},o={date:k,done:{...x.done},mood:+x.mood||null,note:String(x.note||'').slice(0,2000),breath:+x.breath||0};D[k]=o;if(mode==='db')put(k,async()=>{await cD.doc(k).set(o);known.add(k)})}
+  sortH();if(mode==='local')saveLocal();render();toast('Yedek yüklendi.')}catch{toast('Bu dosya bir Dingin yedeği değil.')}};
+if(window.claude?.use)window.claude.use('downloads').then(d=>d&&canSave((filename,data)=>d.save({filename,data}))).catch(()=>{});
+else if(window===top)canSave(async(n,data,type)=>{const f=new File([data],n,{type});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]});const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)});
+
+const hot=window.claude?.hot;let dr0=null;
+hot?.snapshot?.(()=>({sel,note:nt&&{k:nt.k,v:nt.v},form:$('hd').open?{ed,name:$('hn').value,min:$('hm').value,time:$('hh').value,days:edDays,kind:edKind}:null}));
+const boot=s=>{if(s?.sel)sel=s.sel;dr0=s;render();connect().then(()=>{const w=setInterval(()=>{if(!ready)return;clearInterval(w);if(dr0?.note)patch(dr0.note.k,{note:dr0.note.v});if(dr0?.form)form(H.find(h=>h.id===dr0.form.ed),dr0.form);tick()},100)})};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.();
+}</script></body></html>
